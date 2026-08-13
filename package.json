@@ -11,10 +11,10 @@
   "dependencies": {
     "@studio-freight/lenis": "^1.0.42",
     "gsap": "^3.12.7",
-    "three": "^0.170.0",
-    "split-type": "^0.3.4"
+    "split-type": "^0.3.4",
+    "three": "^0.170.0"
   },
   "devDependencies": {
-    "vite": "^6.4.1"
+    "vite": "^8.2.1"
   }
 }

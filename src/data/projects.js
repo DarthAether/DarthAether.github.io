@@ -7,7 +7,7 @@ export const PROJECTS = {
     name: 'GridShield AI',
     tagline: 'Power Outage Prediction System',
     description:
-      'Compound weather event modeling for state-agnostic power outage prediction. Three-model ensemble combining XGBoost, LightGBM, and LSTM with attention mechanism. Features calibrated uncertainty quantification and cross-state generalization.',
+      'Three-student B.Tech thesis prototype for compound-weather outage-risk modeling. The evaluated system is a calibrated XGBoost/LightGBM ensemble; an LSTM-with-attention branch is implemented separately. Headline benchmark metrics use physics-informed synthetic outage targets.',
     architecture: `Data Sources          ML Pipeline              Serving
 ─────────────     ──────────────────     ──────────
 NOAA Storms  ─┐   ┌─ XGBoost ──────┐   FastAPI
@@ -17,7 +17,7 @@ Census ACS   ─┤   │                     Dashboard
 NWS Alerts   ─┘   └─ Meta-Learner ──→ Calibrated
                      (Stacking)        Uncertainty`,
     metrics: [
-      { value: '0.967', label: 'AUC-ROC' },
+      { value: '0.967', label: 'Synthetic-target AUC' },
       { value: '0.947', label: 'F1 Score' },
       { value: '138', label: 'Features' },
       { value: '57', label: 'Tests' },
@@ -34,7 +34,7 @@ NWS Alerts   ─┘   └─ Meta-Learner ──→ Calibrated
     name: 'ThreatSight',
     tagline: 'AI Security Surveillance Platform',
     description:
-      'Enterprise AI-powered security surveillance with real-time weapon detection using YOLOv5/ONNX Runtime, face recognition via DeepFace, and multi-channel alerting (email, WebSocket, webhook, sound). Features JWT/RBAC auth, circuit breaker pattern, and full observability stack.',
+      'Computer-vision security prototype with YOLOv5/ONNX weapon detection, DeepFace-based face matching, multi-channel alerting, authentication, and observability components.',
     architecture: `Camera Sources        Detection Pipeline       Alert System
 ──────────────     ──────────────────     ────────────
 USB Camera  ─┐     ┌─ YOLOv5 ───────┐   Email
@@ -46,10 +46,10 @@ RTSP Stream ─┼──→  │  ONNX Runtime  │─→ WebSocket
                           ↓
                    Event Bus → Audit Log → PostgreSQL`,
     metrics: [
-      { value: '12,383', label: 'Lines of Code' },
-      { value: '213', label: 'Tests' },
-      { value: '121', label: 'Files' },
+      { value: '4', label: 'Alert Channels' },
+      { value: '3', label: 'Weapon Classes' },
       { value: '11', label: 'Prometheus Metrics' },
+      { value: '2', label: 'Inference Backends' },
     ],
     tags: [
       'YOLOv5', 'ONNX Runtime', 'DeepFace', 'FastAPI',
@@ -63,7 +63,7 @@ RTSP Stream ─┼──→  │  ONNX Runtime  │─→ WebSocket
     name: 'IoTGuard',
     tagline: 'IoT Command Security Platform',
     description:
-      'Enterprise IoT command security with dual-engine analysis: regex-based security rules engine and Google Gemini LLM for risk assessment. Features MQTT device bridge, per-command audit logging, and Redis-cached analysis results. JWT/RBAC auth with role-based device permissions.',
+      'IoT command-security prototype combining a rule-based analysis engine with Google Gemini-assisted risk explanations, MQTT integration, audit logging, and role-based device permissions.',
     architecture: `IoT Command           Analysis Pipeline        Execution
 ───────────        ──────────────────     ──────────
 User Input ──→ Security Rules Engine     Execute
@@ -77,10 +77,10 @@ User Input ──→ Security Rules Engine     Execute
                       ↓
                Audit Log → PostgreSQL`,
     metrics: [
-      { value: '10,255', label: 'Lines of Code' },
-      { value: '92', label: 'Files' },
-      { value: '6', label: 'ORM Models' },
       { value: '5', label: 'Device Types' },
+      { value: '5', label: 'Risk Levels' },
+      { value: '2', label: 'Analysis Paths' },
+      { value: '1', label: 'MQTT Bridge' },
     ],
     tags: [
       'Gemini AI', 'MQTT', 'FastAPI', 'PostgreSQL',
@@ -95,7 +95,7 @@ User Input ──→ Security Rules Engine     Execute
 export const TECH_DATA = {
   xgboost: {
     name: 'XGBoost',
-    desc: 'Gradient boosted decision trees for tabular outage prediction. Primary model in the GridShield ensemble achieving 0.967 AUC-ROC with temporal cross-validation.',
+    desc: 'Gradient-boosted decision trees for tabular outage-risk modeling. The 0.967 headline AUC is from the thesis synthetic-target benchmark and is reported with that limitation.',
     projects: ['GridShield AI', 'Credit Risk XAI'],
   },
   lightgbm: {
@@ -110,7 +110,7 @@ export const TECH_DATA = {
   },
   fastapi: {
     name: 'FastAPI',
-    desc: 'Async REST API backbone for all 3 enterprise systems. JWT/RBAC auth, WebSocket streaming, Pydantic schemas, dependency injection, and OpenAPI docs.',
+    desc: 'Async REST API layer used across the portfolio prototypes, with Pydantic schemas, OpenAPI documentation, authentication, and WebSocket components where applicable.',
     projects: ['GridShield AI', 'ThreatSight', 'IoTGuard'],
   },
   threejs: {
@@ -125,22 +125,22 @@ export const TECH_DATA = {
   },
   docker: {
     name: 'Docker',
-    desc: 'Multi-stage builds with non-root users and healthchecks. Docker Compose orchestrating API + PostgreSQL + Redis + Prometheus + Grafana stacks.',
+    desc: 'Containerized development and service orchestration using Dockerfiles and Docker Compose across the larger portfolio projects.',
     projects: ['GridShield AI', 'ThreatSight', 'IoTGuard'],
   },
   postgresql: {
     name: 'PostgreSQL',
-    desc: 'Primary database for all systems. TimescaleDB hypertables for time-series in GridShield. Async SQLAlchemy with Alembic migrations across all projects.',
+    desc: 'Relational storage in the backend projects, including TimescaleDB time-series structures for GridShield and SQLAlchemy/Alembic workflows.',
     projects: ['GridShield AI', 'ThreatSight', 'IoTGuard'],
   },
   redis: {
     name: 'Redis',
-    desc: 'Caching layer for API responses, pub/sub for real-time WebSocket broadcasting, rate limiting, and alert deduplication across all 3 platforms.',
+    desc: 'Caching and messaging support for API responses, real-time updates, rate limiting, and alert deduplication in selected projects.',
     projects: ['GridShield AI', 'ThreatSight', 'IoTGuard'],
   },
   prometheus: {
     name: 'Prometheus',
-    desc: '11 custom metrics in ThreatSight: detection latency, FPS, alerts fired, active cameras. Pre-built Grafana dashboards for all 3 systems.',
+    desc: 'Instrumentation and dashboard experiments for detection latency, throughput, alerting, and service health.',
     projects: ['GridShield AI', 'ThreatSight', 'IoTGuard'],
   },
   shap: {
@@ -150,7 +150,7 @@ export const TECH_DATA = {
   },
   onnx: {
     name: 'ONNX Runtime',
-    desc: 'YOLOv5 model export to ONNX for 2-5x faster CPU inference in ThreatSight. Runtime-selectable backend: native PyTorch vs ONNX via configuration.',
+    desc: 'ONNX Runtime provides an optional CPU inference path for the ThreatSight detector alongside native PyTorch.',
     projects: ['ThreatSight'],
   },
   typescript: {
@@ -180,7 +180,7 @@ export const TECH_DATA = {
   },
   playwright: {
     name: 'Playwright',
-    desc: 'Cross-browser end-to-end testing framework. 695+ tests across 9 projects at VTAG Software covering critical user flows and regression detection.',
+    desc: 'Cross-browser end-to-end testing used during my VTAG internship to cover critical user flows and regression scenarios.',
     projects: ['VTAG Software'],
   },
 }
