@@ -41,7 +41,7 @@ export function initProjectModal() {
         ${project.tags.map((t) => `<span>${t}</span>`).join('')}
       </div>
       <div class="modal-actions">
-        <a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-demo">Live Demo</a>
+        <a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-demo">${project.demoLabel ?? 'Live Demo'}</a>
         <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-gh">GitHub</a>
       </div>
     `
@@ -75,7 +75,7 @@ export function initProjectModal() {
 
     // Enter/Space to open
     card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
+      if (e.target === card && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault()
         openModal(card.dataset.project)
       }

@@ -90,6 +90,48 @@ User Input ──→ Security Rules Engine     Execute
     githubUrl: 'https://github.com/DarthAether/IoTGuard',
     color: '#06b6d4',
   },
+  'slurm-lab': {
+    name: 'slurm-lab',
+    tagline: 'HPC scheduling and job accounting',
+    description:
+      'A two-node Slurm cluster in Docker Compose with debug and batch partitions, a per-user job limit, and MariaDB accounting. GitHub Actions verified startup from empty volumes, an MPI job, backup and restore, and a Grafana dashboard. A Qiskit Aer job array records wall time and Slurm MaxRSS for 10–24 qubits.',
+    architecture: `Login → Slurm controller → compute1 / compute2
+                  └→ slurmdbd → MariaDB
+
+Slurm commands → Exporter → Prometheus → Grafana`,
+    metrics: [
+      { value: '2', label: 'Compute nodes' },
+      { value: '15', label: 'Simulation tasks' },
+      { value: '~366 MiB', label: 'Sampled MaxRSS at 24 qubits' },
+    ],
+    tags: ['Slurm', 'Docker Compose', 'MariaDB', 'Prometheus', 'Grafana', 'Qiskit Aer'],
+    demoUrl: 'https://github.com/DarthAether/slurm-lab/actions/runs/46528503247',
+    demoLabel: 'Verified Run',
+    githubUrl: 'https://github.com/DarthAether/slurm-lab',
+    color: '#34d399',
+  },
+  actlens: {
+    name: 'actlens',
+    tagline: 'Bilingual retrieval over the EU AI Act',
+    description:
+      'A LangGraph agent that answers questions in English or German using the official EUR-Lex text. It combines local keyword and vector search, then checks the model’s quotations against the cited passages. The published checks cover retrieval. Generating answers requires a configured chat model.',
+    architecture: `English or German question
+        ↓
+Language detection → Keyword + vector search
+        ↓
+LangGraph → Configured chat model
+        ↓
+Validate quotations → Answer or abstain`,
+    metrics: [
+      { value: '113', label: 'Articles per edition' },
+      { value: '2', label: 'Language editions' },
+    ],
+    tags: ['Python', 'LangGraph', 'BM25', 'FastEmbed'],
+    demoUrl: 'https://github.com/DarthAether/actlens#evaluation',
+    demoLabel: 'Retrieval Checks',
+    githubUrl: 'https://github.com/DarthAether/actlens',
+    color: '#818cf8',
+  },
 }
 
 export const TECH_DATA = {
